@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Event Planning</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="confetti-canvas-wrap" aria-hidden="true"></div>
+
+<!-- SCREEN 1: Landing / reveal teaser -->
+<section id="screen-landing" class="screen active">
+  <div class="balloons" aria-hidden="true">
+    <span class="balloon b1"></span>
+    <span class="balloon b2"></span>
+    <span class="balloon b3"></span>
+    <span class="balloon b4"></span>
+    <span class="balloon b5"></span>
+  </div>
+  <div class="landing-card">
+    <div class="cake" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="100" height="100">
+        <circle cx="60" cy="18" r="6" fill="#ffd166"/>
+        <rect x="56" y="14" width="8" height="14" rx="2" fill="#ef476f"/>
+        <rect x="20" y="60" width="80" height="40" rx="8" fill="#f78fb3"/>
+        <rect x="20" y="42" width="80" height="24" rx="8" fill="#ffafcc"/>
+        <rect x="14" y="98" width="92" height="12" rx="6" fill="#e07a9b"/>
+      </svg>
+    </div>
+    <p class="eyebrow">Someone who adores you has been planning something...</p>
+    <h1>Happy Birthday! 🎂</h1>
+    <p class="lead">A little surprise has been arranged just for you. Tap below to see what it is.</p>
+    <button id="btn-reveal" class="btn btn-primary btn-large">✨ Reveal My Surprise ✨</button>
+  </div>
+</section>
+
+<!-- SCREEN 2: Custom sign up / sign in (NOT Google auth) -->
+<!-- <section id="screen-auth" class="screen">
+  <div class="card">
+    <h2>One quick step 🎁</h2>
+    <p class="muted">Sign up with Google.</p>
+
+    <form id="authForm">
+      <label>Email
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+      </label>
+      <label>Password <span class="hint-inline">(min 6 characters)</span>
+        <input type="password" name="password" minlength="6" required autocomplete="new-password" />
+      </label>
+      <button type="submit" class="btn btn-primary btn-large" id="authBtn">Continue to your surprise →</button>
+      <div class="msg" id="authMsg"></div>
+    </form>
+  </div>
+</section> -->
+<section id="screen-auth" class="screen">
+  <div class="card">
+    <h2>One quick step 🎁</h2>
+
+    <h3>
+      <img src="https://www.svgrepo.com/show/475656/google-color.svg"
+           width="22" height="22"
+           style="vertical-align: middle;">
+      Sign up with Google
+    </h3>
+
+    <form id="authForm">
+      <label>Email
+        <input type="email" name="email" required autocomplete="email" placeholder="example@gmail.com" />
+      </label>
+
+      <label>Password <span class="hint-inline"></span>
+        <input type="password" name="password" minlength="6" required autocomplete="new-password" />
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-large" id="authBtn">
+        Continue to your surprise →
+      </button>
+
+      <div class="msg" id="authMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- SCREEN 3: Questionnaire -->
+<section id="screen-details" class="screen">
+  <div class="card">
+    <h2>This person has a surprise for you! 💌</h2>
+    <p class="muted">To send your gift, kindly share a few details below.</p>
+
+    <form id="detailsForm">
+      <label>Your full name *
+        <input type="text" name="fullName" required />
+      </label>
+      <label>Date of birth *
+        <input type="date" name="dob" required />
+      </label>
+      <label>Address for gift delivery *
+        <textarea name="address" rows="3" required placeholder="House no., street, city, state, PIN code"></textarea>
+      </label>
+      <label>Any birthday wishes you'd like to share? (optional)
+        <textarea name="wishes" rows="3" placeholder="What would make this birthday extra special?"></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary btn-large" id="detailsBtn">Send & Unlock Surprise 🎉</button>
+      <div class="msg" id="detailsMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- SCREEN 4: Thank you -->
+<section id="screen-thanks" class="screen">
+  <div class="card center">
+    <div class="emoji-big">🎈🎁🎈</div>
+    <h2>All set!</h2>
+    <p class="lead">Your details have been sent. Get ready — your surprise is on its way!</p>
+    <p class="muted">Happy Birthday, once again. 🎂</p>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

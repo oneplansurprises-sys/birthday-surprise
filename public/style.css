@@ -1,0 +1,142 @@
+* { box-sizing: border-box; }
+
+:root {
+  --pink: #ff6fa5;
+  --pink-dark: #e0507f;
+  --purple: #8b5cf6;
+  --gold: #ffd166;
+  --bg1: #fff0f6;
+  --bg2: #f3e8ff;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  color: #3b2b40;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  position: relative;
+}
+.screen.active { display: flex; }
+
+/* ---------- Landing ---------- */
+.landing-card {
+  max-width: 460px;
+  text-align: center;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  border-radius: 24px;
+  padding: 40px 32px;
+  box-shadow: 0 20px 60px rgba(224, 80, 127, 0.25);
+  z-index: 2;
+}
+.cake { margin-bottom: 8px; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-8px);} }
+
+.eyebrow { color: var(--pink-dark); font-weight: 600; letter-spacing: .3px; margin: 0 0 6px; }
+h1 { font-size: 36px; margin: 0 0 10px; background: linear-gradient(90deg, var(--pink-dark), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 17px; color: #5b4760; margin: 0 0 24px; }
+.muted { color: #7a6a80; font-size: 14px; margin: 0 0 18px; }
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.35);
+}
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+.btn-large { padding: 16px 28px; font-size: 16px; width: 100%; }
+
+/* ---------- Balloons ---------- */
+.balloons { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+.balloon {
+  position: absolute;
+  bottom: -140px;
+  width: 46px;
+  height: 58px;
+  border-radius: 50% 50% 48% 48%;
+  animation: rise 11s linear infinite;
+  opacity: .85;
+}
+.balloon::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -24px;
+  width: 1px; height: 24px;
+  background: rgba(0,0,0,0.15);
+}
+.b1 { left: 6%;  background: var(--pink);   animation-delay: 0s;  }
+.b2 { left: 22%; background: var(--gold);   animation-delay: 2s;  }
+.b3 { left: 48%; background: var(--purple); animation-delay: 4s;  }
+.b4 { left: 68%; background: var(--pink-dark); animation-delay: 1s; }
+.b5 { left: 86%; background: #7dd3fc; animation-delay: 3s; }
+@keyframes rise {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); }
+  50%  { transform: translateY(-60vh) translateX(20px) rotate(6deg); }
+  100% { transform: translateY(-130vh) translateX(-10px) rotate(-6deg); }
+}
+
+/* ---------- Cards (auth / details / thanks) ---------- */
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255,255,255,0.92);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 16px 48px rgba(139, 92, 246, 0.2);
+}
+.card.center { text-align: center; }
+.card h2 { margin: 0 0 6px; font-size: 22px; color: var(--pink-dark); }
+.emoji-big { font-size: 42px; margin-bottom: 8px; }
+
+form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #4a3a50;
+}
+.hint-inline { font-weight: 400; color: #8a7a90; font-size: 12px; }
+
+input, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 13px;
+  font: inherit;
+  border: 1px solid #e3d4e8;
+  border-radius: 10px;
+  background: #fffafc;
+  resize: vertical;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.msg { margin-top: 14px; font-size: 14px; border-radius: 10px; }
+.msg.ok  { padding: 10px 12px; background: #dcfce7; color: #166534; }
+.msg.err { padding: 10px 12px; background: #fee2e2; color: #991b1b; }
+
+@media (max-width: 480px) {
+  .landing-card, .card { padding: 26px 20px; }
+  h1 { font-size: 30px; }
+}
