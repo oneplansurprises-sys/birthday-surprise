@@ -6,17 +6,21 @@ const path = require('path');
 const cors = require('cors');
 
 const app = express();
-app.use(cors({
-  origin: 'https://birthday-surprise.oneplansurprises.workers.dev/'
-}));
+
 const PORT = process.env.PORT || 3000;
 const MONGODB_URI = process.env.MONGODB_URI;
 const ADMIN_KEY = process.env.ADMIN_KEY;
+
 
 if (!MONGODB_URI) {
   console.error('Missing MONGODB_URI in environment. See README.md');
   process.exit(1);
 }
+app.use(cors({
+  origin: 'https://birthday-surprise.oneplansurprises.workers.dev/',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'x-admin-key']
+}));
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
