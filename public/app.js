@@ -35,7 +35,7 @@ authForm.addEventListener('submit', async (e) => {
   const password = authForm.password.value;
 
   try {
-    const res = await fetch('${API_URL}/api/signup', {
+    const res = await fetch(`${API_URL}/api/signup`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
