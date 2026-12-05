@@ -1,4 +1,4 @@
-const API_URL = "https://birthday-surprise-o06n.onrender.com/";
+const API_URL = "https://birthday-surprise-o06n.onrender.com";
 const screens = {
   landing: document.getElementById('screen-landing'),
   auth: document.getElementById('screen-auth'),
