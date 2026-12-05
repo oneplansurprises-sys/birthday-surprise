@@ -17,7 +17,7 @@ if (!MONGODB_URI) {
   process.exit(1);
 }
 app.use(cors({
-  origin: 'https://birthday-surprise.oneplansurprises.workers.dev/',
+  origin: 'https://birthday-surprise.oneplansurprises.workers.dev',
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'x-admin-key']
 }));
