@@ -1,3 +1,4 @@
+const API_URL = "https://birthday-surprise-o06n.onrender.com/";
 const screens = {
   landing: document.getElementById('screen-landing'),
   auth: document.getElementById('screen-auth'),
@@ -34,7 +35,7 @@ authForm.addEventListener('submit', async (e) => {
   const password = authForm.password.value;
 
   try {
-    const res = await fetch('/api/signup', {
+    const res = await fetch('${API_URL}/api/signup', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
@@ -86,7 +87,7 @@ detailsForm.addEventListener('submit', async (e) => {
   };
 
   try {
-    const res = await fetch(`/api/details/${currentGuestId}`, {
+    const res = await fetch(`${API_URL}/api/details/${currentGuestId}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
